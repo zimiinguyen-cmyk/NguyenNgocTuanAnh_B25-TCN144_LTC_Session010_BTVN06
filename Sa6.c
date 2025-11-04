@@ -1,0 +1,34 @@
+#include <stdio.h>
+
+int main() {
+    int n, a[100], i, j, temp, swapped;
+
+    printf("Nhap so phan tu cua mang: ");
+    scanf("%d", &n);
+
+    for (i = 0; i < n; i++) {
+        printf("Nhap phan tu thu %d: ", i + 1);
+        scanf("%d", &a[i]);
+    }
+
+    for (i = 0; i < n - 1; i++) {
+        swapped = 0;
+        for (j = 0; j < n - i - 1; j++) {
+            if (a[j] > a[j + 1]) {
+                temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+                swapped = 1;
+            }
+        }
+        if (swapped == 0)
+            break;
+    }
+
+    printf("Mang sau khi sap xep tang dan: ");
+    for (i = 0; i < n; i++) {
+        printf("%d ", a[i]);
+    }
+
+    return 0;
+}
